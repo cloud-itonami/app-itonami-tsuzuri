@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-tsuzuri
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.tsuzuripdfeditor.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-tsuzuri")
+  (:iri-base "https://itonami.cloud/ns/tsuzuri-pdf-editor#")
+
+  (class :tsuzuri-pdf-editor/TsuzuriDocument
+    (:extends [:kotoba/Resource])
+    (:implements [:tsuzuri-pdf-editor/DomainGovernedArtifact])
+    (:primary-key :tsuzuri-pdf-editor/documentId)
+    (:required [:tsuzuri-pdf-editor/documentId :tsuzuri-pdf-editor/fileName :tsuzuri-pdf-editor/fileSizeBytes :tsuzuri-pdf-editor/pageCount :tsuzuri-pdf-editor/isScanned :tsuzuri-pdf-editor/loadedAt :tsuzuri-pdf-editor/assetId])
+    (:invariant "A document must never be transmitted to any server; all processing occurs within the browser environment.")
+    (:meaning "governs the full lifecycle of a PDF from load through edit to export, enforcing the on-device-only invariant"))
+
+  (class :tsuzuri-pdf-editor/TsuzuriPage
+    (:extends [:kotoba/Resource])
+    (:implements [:tsuzuri-pdf-editor/DomainGovernedArtifact])
+    (:primary-key :tsuzuri-pdf-editor/pageId)
+    (:required [:tsuzuri-pdf-editor/pageId :tsuzuri-pdf-editor/pageNumber :tsuzuri-pdf-editor/rotationDegrees :tsuzuri-pdf-editor/isDeleted :tsuzuri-pdf-editor/hasOcrText :tsuzuri-pdf-editor/documentId])
+    (:invariant "Page indices must remain contiguous and valid after any sequence of edit operations.")
+    (:meaning "ensures page ordering and structural consistency after rotation, deletion, and merge operations"))
+
+  (class :tsuzuri-pdf-editor/TsuzuriEditOperation
+    (:extends [:kotoba/Resource])
+    (:implements [:tsuzuri-pdf-editor/DomainGovernedArtifact])
+    (:primary-key :tsuzuri-pdf-editor/operationId)
+    (:required [:tsuzuri-pdf-editor/operationId :tsuzuri-pdf-editor/operationType :tsuzuri-pdf-editor/targetPageIds :tsuzuri-pdf-editor/appliedAt :tsuzuri-pdf-editor/isReversible :tsuzuri-pdf-editor/documentId])
+    (:invariant "No library with an AGPL license may be included in the runtime dependency set.")
+    (:meaning "tracks library dependencies to ensure only permissive licenses (MIT, Apache-2.0) are used, excluding AGPL tools"))
+
+  (class :tsuzuri-pdf-editor/TsuzuriOcrResult
+    (:extends [:kotoba/Resource])
+    (:implements [:tsuzuri-pdf-editor/DomainGovernedArtifact])
+    (:primary-key :tsuzuri-pdf-editor/ocrResultId)
+    (:required [:tsuzuri-pdf-editor/ocrResultId :tsuzuri-pdf-editor/extractedText :tsuzuri-pdf-editor/confidenceScore :tsuzuri-pdf-editor/language :tsuzuri-pdf-editor/processedAt :tsuzuri-pdf-editor/pageId])
+    (:invariant "WASM modules are loaded only for rendering and OCR; structural PDF manipulation remains pure TypeScript/JavaScript.")
+    (:meaning "defines the boundary between pure-JS structural editing and WASM-accelerated rendering/OCR"))
+
+  (class :tsuzuri-pdf-editor/TsuzuriLibraryAsset
+    (:extends [:kotoba/Resource])
+    (:implements [:tsuzuri-pdf-editor/DomainGovernedArtifact])
+    (:primary-key :tsuzuri-pdf-editor/assetId)
+    (:required [:tsuzuri-pdf-editor/assetId :tsuzuri-pdf-editor/libraryName :tsuzuri-pdf-editor/libraryVersion :tsuzuri-pdf-editor/licenseType :tsuzuri-pdf-editor/usesWasm :tsuzuri-pdf-editor/isVendored])
+    (:invariant "An export session is immutable once created; no further edits may modify the exported output.")
+    (:meaning "marks the terminal state of a document editing session where the final PDF is produced for download"))
+
+  (class :tsuzuri-pdf-editor/TsuzuriExportSession
+    (:extends [:kotoba/Resource])
+    (:implements [:tsuzuri-pdf-editor/DomainGovernedArtifact])
+    (:primary-key :tsuzuri-pdf-editor/exportSessionId)
+    (:required [:tsuzuri-pdf-editor/exportSessionId :tsuzuri-pdf-editor/outputFileName :tsuzuri-pdf-editor/outputSizeBytes :tsuzuri-pdf-editor/exportedAt :tsuzuri-pdf-editor/isOnDeviceOnly :tsuzuri-pdf-editor/documentId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A record of a document export or download event, capturing the final output state after all edits have been applied."))
+
+  (relation :tsuzuri-pdf-editor/documentContainsPage
+    (:from :tsuzuri-pdf-editor/TsuzuriDocument)
+    (:to :tsuzuri-pdf-editor/TsuzuriPage)
+    (:foreign-key :tsuzuri-pdf-editor/documentId))
+
+  (relation :tsuzuri-pdf-editor/pageHasOcrResult
+    (:from :tsuzuri-pdf-editor/TsuzuriPage)
+    (:to :tsuzuri-pdf-editor/TsuzuriOcrResult)
+    (:foreign-key :tsuzuri-pdf-editor/pageId))
+
+  (relation :tsuzuri-pdf-editor/documentHasEditOperations
+    (:from :tsuzuri-pdf-editor/TsuzuriDocument)
+    (:to :tsuzuri-pdf-editor/TsuzuriEditOperation)
+    (:foreign-key :tsuzuri-pdf-editor/documentId))
+
+  (relation :tsuzuri-pdf-editor/documentHasExportSession
+    (:from :tsuzuri-pdf-editor/TsuzuriDocument)
+    (:to :tsuzuri-pdf-editor/TsuzuriExportSession)
+    (:foreign-key :tsuzuri-pdf-editor/documentId))
+
+  (relation :tsuzuri-pdf-editor/libraryAssetSupportsDocument
+    (:from :tsuzuri-pdf-editor/TsuzuriLibraryAsset)
+    (:to :tsuzuri-pdf-editor/TsuzuriDocument)
+    (:foreign-key :tsuzuri-pdf-editor/assetId))
+
+  (action :tsuzuri-pdf-editor/rotate-page
+    (:target :tsuzuri-pdf-editor/TsuzuriPage)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Apply a 90-degree rotation to a specific page within the document."))
+
+  (action :tsuzuri-pdf-editor/delete-page
+    (:target :tsuzuri-pdf-editor/TsuzuriPage)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a page for deletion from the document structure."))
+
+  (action :tsuzuri-pdf-editor/merge-document
+    (:target :tsuzuri-pdf-editor/TsuzuriDocument)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Append pages from a secondary PDF document to the end of the current document."))
+
+  (action :tsuzuri-pdf-editor/extract-pages
+    (:target :tsuzuri-pdf-editor/TsuzuriDocument)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Extract a specified page range (e.g., 1-3,5) into a separate downloadable PDF."))
+
+  (action :tsuzuri-pdf-editor/run-ocr
+    (:target :tsuzuri-pdf-editor/TsuzuriOcrResult)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiate tesseract.js WASM-based OCR processing on selected pages to extract text."))
+
+  (action :tsuzuri-pdf-editor/export-document
+    (:target :tsuzuri-pdf-editor/TsuzuriExportSession)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Finalize all pending edits and produce a downloadable PDF export entirely on-device."))
+
+)

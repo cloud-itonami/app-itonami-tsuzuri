@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -20,21 +29,21 @@
           "required": true,
           "typeClasses": []
         },
-        "documentId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DocumentId",
-          "required": false,
-          "typeClasses": []
-        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -118,13 +127,13 @@
           "required": true,
           "typeClasses": []
         },
-        "pageId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PageId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "pageNumber": {
@@ -134,6 +143,15 @@
           "description": "",
           "displayName": "PageNumber",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "rotationDegrees": {
@@ -169,7 +187,7 @@
     },
     "export-document": {
       "apiName": "export-document",
-      "description": "Finalize all pending edits and produce a downloadable PDF export entirely on-device.",
+      "description": "Initiate a new export session to produce a downloadable PDF from the edited document.",
       "displayName": "Export Document",
       "operations": [
         {
@@ -178,6 +196,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -187,21 +214,21 @@
           "required": true,
           "typeClasses": []
         },
-        "documentId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DocumentId",
-          "required": false,
-          "typeClasses": []
-        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -231,24 +258,6 @@
               }
             }
           }
-        },
-        "exportSessionId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExportSessionId",
-          "required": true,
-          "typeClasses": []
-        },
-        "exportedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ExportedAt",
-          "required": true,
-          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -285,12 +294,21 @@
             }
           }
         },
-        "isOnDeviceOnly": {
+        "isCompleted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsOnDeviceOnly",
+          "displayName": "IsCompleted",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -310,6 +328,24 @@
           "description": "",
           "displayName": "OutputSizeBytes",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "startedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "StartedAt",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -334,199 +370,32 @@
       "rid": "ri.action.export-document",
       "status": "ACTIVE"
     },
-    "extract-pages": {
-      "apiName": "extract-pages",
-      "description": "Extract a specified page range (e.g., 1-3,5) into a separate downloadable PDF.",
-      "displayName": "Extract Pages",
-      "operations": [
-        {
-          "objectTypeApiName": "TsuzuriDocument",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "assetId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "AssetId",
-          "required": false,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "documentId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DocumentId",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "fileName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FileName",
-          "required": true,
-          "typeClasses": []
-        },
-        "fileSizeBytes": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "FileSizeBytes",
-          "required": true,
-          "typeClasses": []
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isScanned": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsScanned",
-          "required": false,
-          "typeClasses": []
-        },
-        "loadedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LoadedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "pageCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "PageCount",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.extract-pages",
-      "status": "ACTIVE"
-    },
     "merge-document": {
       "apiName": "merge-document",
-      "description": "Append pages from a secondary PDF document to the end of the current document.",
+      "description": "Record a merge operation that appends pages from a secondary PDF to the current document.",
       "displayName": "Merge Document",
       "operations": [
         {
-          "objectTypeApiName": "TsuzuriDocument",
+          "objectTypeApiName": "TsuzuriEditOperation",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "assetId": {
+        "appliedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "AppliedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AssetId",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -539,21 +408,21 @@
           "required": true,
           "typeClasses": []
         },
-        "documentId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DocumentId",
-          "required": true,
-          "typeClasses": []
-        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -583,24 +452,6 @@
               }
             }
           }
-        },
-        "fileName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FileName",
-          "required": true,
-          "typeClasses": []
-        },
-        "fileSizeBytes": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "FileSizeBytes",
-          "required": true,
-          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -637,30 +488,48 @@
             }
           }
         },
-        "isScanned": {
+        "isReversible": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsScanned",
+          "displayName": "IsReversible",
           "required": false,
           "typeClasses": []
         },
-        "loadedAt": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "LoadedAt",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "pageCount": {
+        "operationType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OperationType",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "targetPageNumber": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "PageCount",
+          "displayName": "TargetPageNumber",
           "required": true,
           "typeClasses": []
         },
@@ -697,6 +566,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -706,21 +584,21 @@
           "required": true,
           "typeClasses": []
         },
-        "documentId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DocumentId",
-          "required": false,
-          "typeClasses": []
-        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -804,13 +682,13 @@
           "required": true,
           "typeClasses": []
         },
-        "pageId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PageId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "pageNumber": {
@@ -820,6 +698,15 @@
           "description": "",
           "displayName": "PageNumber",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "rotationDegrees": {
@@ -855,7 +742,7 @@
     },
     "run-ocr": {
       "apiName": "run-ocr",
-      "description": "Initiate tesseract.js WASM-based OCR processing on selected pages to extract text.",
+      "description": "Trigger tesseract.js WASM OCR extraction on a page to produce text output.",
       "displayName": "Run OCR",
       "operations": [
         {
@@ -864,6 +751,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "confidenceScore": {
           "dataType": {
             "type": "double"
@@ -888,6 +784,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -962,30 +867,21 @@
             }
           }
         },
-        "language": {
+        "languageCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Language",
+          "displayName": "LanguageCode",
           "required": true,
           "typeClasses": []
         },
-        "ocrResultId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "OcrResultId",
-          "required": true,
-          "typeClasses": []
-        },
-        "pageId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PageId",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -995,6 +891,15 @@
           },
           "description": "",
           "displayName": "ProcessedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -1023,117 +928,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-tsuzuri under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "TsuzuriDocument": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1153,7 +1050,7 @@
           "apiName": "editOperations",
           "cardinality": "MANY",
           "displayName": "editOperations",
-          "linkTypeRid": "ri.TsuzuriDocument.document-has-edit-operations.TsuzuriEditOperation",
+          "linkTypeRid": "ri.TsuzuriDocument.document-has-edit-operation.TsuzuriEditOperation",
           "objectTypeApiName": "TsuzuriEditOperation",
           "status": "ACTIVE"
         },
@@ -1166,12 +1063,29 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "supportingAsset",
-          "cardinality": "ONE",
-          "displayName": "supportingAsset",
-          "foreignKeyPropertyApiName": "assetId",
-          "linkTypeRid": "ri.TsuzuriLibraryAsset.library-asset-supports-document.TsuzuriDocument",
+          "apiName": "libraryAssets",
+          "cardinality": "MANY",
+          "displayName": "libraryAssets",
+          "linkTypeRid": "ri.TsuzuriDocument.document-uses-library-asset.TsuzuriLibraryAsset",
           "objectTypeApiName": "TsuzuriLibraryAsset",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.tsuzuri-pdf-editor-to-repository-anchor.TsuzuriDocument",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.tsuzuri-pdf-editor-to-canonical-parent.TsuzuriDocument",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1179,7 +1093,7 @@
         "aliases": [],
         "apiName": "TsuzuriDocument",
         "datasources": [],
-        "description": "A PDF document loaded into the editor session, processed entirely within the browser without server transmission.",
+        "description": "A PDF document loaded into the Tsuzuri editor for in-browser manipulation.",
         "displayName": "Tsuzuri Document",
         "icon": {
           "color": "#2D72D2",
@@ -1187,14 +1101,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "documentId",
+        "primaryKey": "entityId",
         "properties": {
-          "assetId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AssetId",
-            "rid": "ri.TsuzuriDocument.assetId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TsuzuriDocument.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1213,24 +1127,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "documentId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DocumentId",
-            "rid": "ri.TsuzuriDocument.documentId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.TsuzuriDocument.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.TsuzuriDocument.entityId",
             "status": {
               "type": "active"
             },
@@ -1285,12 +1199,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isScanned": {
+          "isEncrypted": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsScanned",
-            "rid": "ri.TsuzuriDocument.isScanned",
+            "displayName": "IsEncrypted",
+            "rid": "ri.TsuzuriDocument.isEncrypted",
             "status": {
               "type": "active"
             },
@@ -1309,12 +1223,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TsuzuriDocument.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "pageCount": {
             "dataType": {
               "type": "integer"
             },
             "displayName": "PageCount",
             "rid": "ri.TsuzuriDocument.pageCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TsuzuriDocument.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1348,14 +1286,14 @@
         },
         "rid": "ri.TsuzuriDocument",
         "status": "ACTIVE",
-        "titleProperty": "documentId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "TsuzuriEditOperation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1364,11 +1302,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "targetDocument",
+          "apiName": "parentDocument",
           "cardinality": "ONE",
-          "displayName": "targetDocument",
-          "foreignKeyPropertyApiName": "documentId",
-          "linkTypeRid": "ri.TsuzuriDocument.document-has-edit-operations.TsuzuriEditOperation",
+          "displayName": "parentDocument",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.TsuzuriDocument.document-has-edit-operation.TsuzuriEditOperation",
           "objectTypeApiName": "TsuzuriDocument",
           "status": "ACTIVE"
         }
@@ -1377,7 +1315,7 @@
         "aliases": [],
         "apiName": "TsuzuriEditOperation",
         "datasources": [],
-        "description": "A discrete structural edit action applied to a document, such as page rotation, deletion, merging, or text annotation.",
+        "description": "A recorded structural edit operation (rotate, delete, merge, reorder) applied to a document.",
         "displayName": "Tsuzuri Edit Operation",
         "icon": {
           "color": "#2D72D2",
@@ -1385,7 +1323,7 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "operationId",
+        "primaryKey": "entityId",
         "properties": {
           "appliedAt": {
             "dataType": {
@@ -1393,6 +1331,18 @@
             },
             "displayName": "AppliedAt",
             "rid": "ri.TsuzuriEditOperation.appliedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TsuzuriEditOperation.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1411,24 +1361,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "documentId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DocumentId",
-            "rid": "ri.TsuzuriEditOperation.documentId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.TsuzuriEditOperation.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.TsuzuriEditOperation.entityId",
             "status": {
               "type": "active"
             },
@@ -1471,12 +1421,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "operationId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OperationId",
-            "rid": "ri.TsuzuriEditOperation.operationId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TsuzuriEditOperation.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1495,12 +1445,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "targetPageIds": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TargetPageIds",
-            "rid": "ri.TsuzuriEditOperation.targetPageIds",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TsuzuriEditOperation.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetPageNumber": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TargetPageNumber",
+            "rid": "ri.TsuzuriEditOperation.targetPageNumber",
             "status": {
               "type": "active"
             },
@@ -1534,14 +1496,14 @@
         },
         "rid": "ri.TsuzuriEditOperation",
         "status": "ACTIVE",
-        "titleProperty": "operationId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "TsuzuriExportSession": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1550,10 +1512,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceDocument",
+          "apiName": "parentDocument",
           "cardinality": "ONE",
-          "displayName": "sourceDocument",
-          "foreignKeyPropertyApiName": "documentId",
+          "displayName": "parentDocument",
+          "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.TsuzuriDocument.document-has-export-session.TsuzuriExportSession",
           "objectTypeApiName": "TsuzuriDocument",
           "status": "ACTIVE"
@@ -1563,7 +1525,7 @@
         "aliases": [],
         "apiName": "TsuzuriExportSession",
         "datasources": [],
-        "description": "A record of a document export or download event, capturing the final output state after all edits have been applied.",
+        "description": "A session tracking the export or download of a modified PDF back to the user's device.",
         "displayName": "Tsuzuri Export Session",
         "icon": {
           "color": "#2D72D2",
@@ -1571,26 +1533,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "exportSessionId",
+        "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.TsuzuriExportSession.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TsuzuriExportSession.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "documentId": {
+          "createdAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "DocumentId",
-            "rid": "ri.TsuzuriExportSession.documentId",
+            "displayName": "CreatedAt",
+            "rid": "ri.TsuzuriExportSession.createdAt",
             "status": {
               "type": "active"
             },
@@ -1609,36 +1571,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.TsuzuriExportSession.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ExecutionMode",
             "rid": "ri.TsuzuriExportSession.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "exportSessionId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExportSessionId",
-            "rid": "ri.TsuzuriExportSession.exportSessionId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "exportedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ExportedAt",
-            "rid": "ri.TsuzuriExportSession.exportedAt",
             "status": {
               "type": "active"
             },
@@ -1657,12 +1607,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isOnDeviceOnly": {
+          "isCompleted": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsOnDeviceOnly",
-            "rid": "ri.TsuzuriExportSession.isOnDeviceOnly",
+            "displayName": "IsCompleted",
+            "rid": "ri.TsuzuriExportSession.isCompleted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TsuzuriExportSession.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1687,6 +1649,30 @@
             },
             "displayName": "OutputSizeBytes",
             "rid": "ri.TsuzuriExportSession.outputSizeBytes",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TsuzuriExportSession.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "startedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "StartedAt",
+            "rid": "ri.TsuzuriExportSession.startedAt",
             "status": {
               "type": "active"
             },
@@ -1720,14 +1706,14 @@
         },
         "rid": "ri.TsuzuriExportSession",
         "status": "ACTIVE",
-        "titleProperty": "exportSessionId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "TsuzuriLibraryAsset": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1736,10 +1722,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "supportedDocuments",
-          "cardinality": "MANY",
-          "displayName": "supportedDocuments",
-          "linkTypeRid": "ri.TsuzuriLibraryAsset.library-asset-supports-document.TsuzuriDocument",
+          "apiName": "parentDocument",
+          "cardinality": "ONE",
+          "displayName": "parentDocument",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.TsuzuriDocument.document-uses-library-asset.TsuzuriLibraryAsset",
           "objectTypeApiName": "TsuzuriDocument",
           "status": "ACTIVE"
         }
@@ -1748,7 +1735,7 @@
         "aliases": [],
         "apiName": "TsuzuriLibraryAsset",
         "datasources": [],
-        "description": "A runtime dependency (pdf-lib, pdfjs-dist, tesseract.js) loaded into the editor environment, tracked for license and WASM compliance.",
+        "description": "A reusable asset (font, template, or vendor library) managed within the Tsuzuri editor environment.",
         "displayName": "Tsuzuri Library Asset",
         "icon": {
           "color": "#2D72D2",
@@ -1756,14 +1743,38 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "assetId",
+        "primaryKey": "entityId",
         "properties": {
-          "assetId": {
+          "assetCategory": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AssetId",
-            "rid": "ri.TsuzuriLibraryAsset.assetId",
+            "displayName": "AssetCategory",
+            "rid": "ri.TsuzuriLibraryAsset.assetCategory",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "assetName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AssetName",
+            "rid": "ri.TsuzuriLibraryAsset.assetName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TsuzuriLibraryAsset.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1788,6 +1799,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.TsuzuriLibraryAsset.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.TsuzuriLibraryAsset.entityId",
             "status": {
               "type": "active"
             },
@@ -1830,36 +1853,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "libraryName": {
+          "licenseIdentifier": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LibraryName",
-            "rid": "ri.TsuzuriLibraryAsset.libraryName",
+            "displayName": "LicenseIdentifier",
+            "rid": "ri.TsuzuriLibraryAsset.licenseIdentifier",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "libraryVersion": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LibraryVersion",
-            "rid": "ri.TsuzuriLibraryAsset.libraryVersion",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TsuzuriLibraryAsset.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "licenseType": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LicenseType",
-            "rid": "ri.TsuzuriLibraryAsset.licenseType",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TsuzuriLibraryAsset.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1872,18 +1895,6 @@
             },
             "displayName": "UpdatedAt",
             "rid": "ri.TsuzuriLibraryAsset.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "usesWasm": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "UsesWasm",
-            "rid": "ri.TsuzuriLibraryAsset.usesWasm",
             "status": {
               "type": "active"
             },
@@ -1905,14 +1916,14 @@
         },
         "rid": "ri.TsuzuriLibraryAsset",
         "status": "ACTIVE",
-        "titleProperty": "assetId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "TsuzuriOcrResult": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1921,10 +1932,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourcePage",
+          "apiName": "parentPage",
           "cardinality": "ONE",
-          "displayName": "sourcePage",
-          "foreignKeyPropertyApiName": "pageId",
+          "displayName": "parentPage",
+          "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.TsuzuriPage.page-has-ocr-result.TsuzuriOcrResult",
           "objectTypeApiName": "TsuzuriPage",
           "status": "ACTIVE"
@@ -1934,7 +1945,7 @@
         "aliases": [],
         "apiName": "TsuzuriOcrResult",
         "datasources": [],
-        "description": "Text extraction result produced by tesseract.js WASM engine for a scanned PDF page.",
+        "description": "OCR extraction output from a scanned PDF page using tesseract.js WASM engine.",
         "displayName": "Tsuzuri OCR Result",
         "icon": {
           "color": "#2D72D2",
@@ -1942,8 +1953,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "ocrResultId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TsuzuriOcrResult.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "confidenceScore": {
             "dataType": {
               "type": "double"
@@ -1974,6 +1997,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.TsuzuriOcrResult.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.TsuzuriOcrResult.entityId",
             "status": {
               "type": "active"
             },
@@ -2016,36 +2051,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "language": {
+          "languageCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Language",
-            "rid": "ri.TsuzuriOcrResult.language",
+            "displayName": "LanguageCode",
+            "rid": "ri.TsuzuriOcrResult.languageCode",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ocrResultId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OcrResultId",
-            "rid": "ri.TsuzuriOcrResult.ocrResultId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "pageId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "PageId",
-            "rid": "ri.TsuzuriOcrResult.pageId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TsuzuriOcrResult.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -2058,6 +2081,18 @@
             },
             "displayName": "ProcessedAt",
             "rid": "ri.TsuzuriOcrResult.processedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TsuzuriOcrResult.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2091,14 +2126,14 @@
         },
         "rid": "ri.TsuzuriOcrResult",
         "status": "ACTIVE",
-        "titleProperty": "ocrResultId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "TsuzuriPage": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2110,7 +2145,7 @@
           "apiName": "parentDocument",
           "cardinality": "ONE",
           "displayName": "parentDocument",
-          "foreignKeyPropertyApiName": "documentId",
+          "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.TsuzuriDocument.document-contains-page.TsuzuriPage",
           "objectTypeApiName": "TsuzuriDocument",
           "status": "ACTIVE"
@@ -2128,7 +2163,7 @@
         "aliases": [],
         "apiName": "TsuzuriPage",
         "datasources": [],
-        "description": "An individual page within a TsuzuriDocument, supporting rotation, deletion, reordering, and text overlay operations.",
+        "description": "An individual page within a Tsuzuri document, supporting rotation, deletion, and reordering.",
         "displayName": "Tsuzuri Page",
         "icon": {
           "color": "#2D72D2",
@@ -2136,8 +2171,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "pageId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TsuzuriPage.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2150,24 +2197,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "documentId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DocumentId",
-            "rid": "ri.TsuzuriPage.documentId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.TsuzuriPage.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.TsuzuriPage.entityId",
             "status": {
               "type": "active"
             },
@@ -2222,12 +2269,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pageId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PageId",
-            "rid": "ri.TsuzuriPage.pageId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TsuzuriPage.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -2240,6 +2287,18 @@
             },
             "displayName": "PageNumber",
             "rid": "ri.TsuzuriPage.pageNumber",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TsuzuriPage.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2285,57 +2344,179 @@
         },
         "rid": "ri.TsuzuriPage",
         "status": "ACTIVE",
-        "titleProperty": "pageId"
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "tsuzuriPdfEditorGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "tsuzuriPdfEditorGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.tsuzuri-pdf-editor-to-repository-anchor.TsuzuriDocument",
+          "objectTypeApiName": "TsuzuriDocument",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "tsuzuriPdfEditorDomainItems",
+          "cardinality": "MANY",
+          "displayName": "tsuzuriPdfEditorDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.tsuzuri-pdf-editor-to-canonical-parent.TsuzuriDocument",
+          "objectTypeApiName": "TsuzuriDocument",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiTsuzuri",
-    "description": "Domain ontology for an Adobe-independent, in-browser PDF editor that processes files entirely on-device using a hybrid of pure-JS structural editing, WASM rendering, and WASM OCR.",
+    "description": "Adobe-independent, in-browser PDF editing domain ontology covering document lifecycle, page operations, OCR extraction, export sessions, and library assets.",
     "displayName": "Tsuzuri PDF Editor Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-tsuzuri-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

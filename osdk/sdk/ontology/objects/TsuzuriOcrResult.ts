@@ -17,24 +17,32 @@ import type {
 
 export namespace TsuzuriOcrResult {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'confidenceScore'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'extractedText'
     | 'governanceStatus'
-    | 'language'
-    | 'ocrResultId'
-    | 'pageId'
+    | 'languageCode'
+    | 'ontologyVerificationState'
     | 'processedAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourcePage: $SingleLinkAccessor<TsuzuriPage>;
+    readonly parentPage: $SingleLinkAccessor<TsuzuriPage>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,6 +64,12 @@ export namespace TsuzuriOcrResult {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,27 +88,27 @@ export namespace TsuzuriOcrResult {
     /**
      *   property status: active
      *
-     *   display name: 'Language'
+     *   display name: 'LanguageCode'
      */
-    readonly language: $PropType['string'] | undefined;
+    readonly languageCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OcrResultId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly ocrResultId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'PageId'
-     */
-    readonly pageId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ProcessedAt'
      */
     readonly processedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +142,16 @@ export interface TsuzuriOcrResult extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'TsuzuriOcrResult';
-  primaryKeyApiName: 'ocrResultId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: TsuzuriOcrResult.ObjectSet;
     props: TsuzuriOcrResult.Props;
     linksType: TsuzuriOcrResult.Links;
     strictProps: TsuzuriOcrResult.StrictProps;
-    requiredProps: 'ocrResultId';
+    requiredProps: 'entityId';
     apiName: 'TsuzuriOcrResult';
-    description: 'Text extraction result produced by tesseract.js WASM engine for a scanned PDF page.';
+    description: 'OCR extraction output from a scanned PDF page using tesseract.js WASM engine.';
     displayName: 'Tsuzuri OCR Result';
     icon: {
       type: 'blueprint';
@@ -146,18 +160,24 @@ export interface TsuzuriOcrResult extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourcePage: $ObjectMetadata.Link<TsuzuriPage, false>;
+      parentPage: $ObjectMetadata.Link<TsuzuriPage, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'ocrResultId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,6 +199,12 @@ export interface TsuzuriOcrResult extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,27 +223,27 @@ export interface TsuzuriOcrResult extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Language'
+       *   display name: 'LanguageCode'
        */
-      language: $PropertyDef<'string', 'nullable', 'single'>;
+      languageCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OcrResultId'
+       *   display name: 'OntologyVerificationState'
        */
-      ocrResultId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'PageId'
-       */
-      pageId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ProcessedAt'
        */
       processedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +259,7 @@ export interface TsuzuriOcrResult extends $ObjectTypeDefinition {
     };
     rid: 'ri.TsuzuriOcrResult';
     status: 'ACTIVE';
-    titleProperty: 'ocrResultId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +269,7 @@ export const TsuzuriOcrResult = {
   type: 'object',
   apiName: 'TsuzuriOcrResult',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'ocrResultId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.TsuzuriOcrResult',

@@ -17,30 +17,44 @@ import type {
 
 export namespace TsuzuriLibraryAsset {
   export type PropertyKeys =
-    | 'assetId'
+    | 'assetCategory'
+    | 'assetName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isVendored'
-    | 'libraryName'
-    | 'libraryVersion'
-    | 'licenseType'
+    | 'licenseIdentifier'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'usesWasm'
     | 'validationDigest';
 
   export interface Links {
-    readonly supportedDocuments: TsuzuriDocument.ObjectSet;
+    readonly parentDocument: $SingleLinkAccessor<TsuzuriDocument>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssetId'
+     *   display name: 'AssetCategory'
      */
-    readonly assetId: $PropType['string'];
+    readonly assetCategory: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'AssetName'
+     */
+    readonly assetName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,6 +67,12 @@ export namespace TsuzuriLibraryAsset {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -74,33 +94,27 @@ export namespace TsuzuriLibraryAsset {
     /**
      *   property status: active
      *
-     *   display name: 'LibraryName'
+     *   display name: 'LicenseIdentifier'
      */
-    readonly libraryName: $PropType['string'] | undefined;
+    readonly licenseIdentifier: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LibraryVersion'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly libraryVersion: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LicenseType'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly licenseType: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'UsesWasm'
-     */
-    readonly usesWasm: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +142,16 @@ export interface TsuzuriLibraryAsset extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'TsuzuriLibraryAsset';
-  primaryKeyApiName: 'assetId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: TsuzuriLibraryAsset.ObjectSet;
     props: TsuzuriLibraryAsset.Props;
     linksType: TsuzuriLibraryAsset.Links;
     strictProps: TsuzuriLibraryAsset.StrictProps;
-    requiredProps: 'assetId';
+    requiredProps: 'entityId';
     apiName: 'TsuzuriLibraryAsset';
-    description: 'A runtime dependency (pdf-lib, pdfjs-dist, tesseract.js) loaded into the editor environment, tracked for license and WASM compliance.';
+    description: 'A reusable asset (font, template, or vendor library) managed within the Tsuzuri editor environment.';
     displayName: 'Tsuzuri Library Asset';
     icon: {
       type: 'blueprint';
@@ -146,24 +160,36 @@ export interface TsuzuriLibraryAsset extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      supportedDocuments: $ObjectMetadata.Link<TsuzuriDocument, true>;
+      parentDocument: $ObjectMetadata.Link<TsuzuriDocument, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'assetId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssetId'
+       *   display name: 'AssetCategory'
        */
-      assetId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      assetCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'AssetName'
+       */
+      assetName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,6 +202,12 @@ export interface TsuzuriLibraryAsset extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,21 +229,21 @@ export interface TsuzuriLibraryAsset extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LibraryName'
+       *   display name: 'LicenseIdentifier'
        */
-      libraryName: $PropertyDef<'string', 'nullable', 'single'>;
+      licenseIdentifier: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LibraryVersion'
+       *   display name: 'OntologyVerificationState'
        */
-      libraryVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LicenseType'
+       *   display name: 'RepositoryAnchorId'
        */
-      licenseType: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -221,19 +253,13 @@ export interface TsuzuriLibraryAsset extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'UsesWasm'
-       */
-      usesWasm: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.TsuzuriLibraryAsset';
     status: 'ACTIVE';
-    titleProperty: 'assetId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +269,7 @@ export const TsuzuriLibraryAsset = {
   type: 'object',
   apiName: 'TsuzuriLibraryAsset',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'assetId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.TsuzuriLibraryAsset',

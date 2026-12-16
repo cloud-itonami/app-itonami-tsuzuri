@@ -17,24 +17,32 @@ import type {
 
 export namespace TsuzuriExportSession {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'documentId'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'exportedAt'
-    | 'exportSessionId'
     | 'governanceStatus'
-    | 'isOnDeviceOnly'
+    | 'isCompleted'
+    | 'ontologyVerificationState'
     | 'outputFileName'
     | 'outputSizeBytes'
+    | 'repositoryAnchorId'
+    | 'startedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceDocument: $SingleLinkAccessor<TsuzuriDocument>;
+    readonly parentDocument: $SingleLinkAccessor<TsuzuriDocument>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,15 +52,15 @@ export namespace TsuzuriExportSession {
     /**
      *   property status: active
      *
-     *   display name: 'DocumentId'
-     */
-    readonly documentId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -62,27 +70,21 @@ export namespace TsuzuriExportSession {
     /**
      *   property status: active
      *
-     *   display name: 'ExportedAt'
-     */
-    readonly exportedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ExportSessionId'
-     */
-    readonly exportSessionId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsOnDeviceOnly'
+     *   display name: 'IsCompleted'
      */
-    readonly isOnDeviceOnly: $PropType['boolean'] | undefined;
+    readonly isCompleted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -95,6 +97,18 @@ export namespace TsuzuriExportSession {
      *   display name: 'OutputSizeBytes'
      */
     readonly outputSizeBytes: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StartedAt'
+     */
+    readonly startedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +142,16 @@ export interface TsuzuriExportSession extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'TsuzuriExportSession';
-  primaryKeyApiName: 'exportSessionId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: TsuzuriExportSession.ObjectSet;
     props: TsuzuriExportSession.Props;
     linksType: TsuzuriExportSession.Links;
     strictProps: TsuzuriExportSession.StrictProps;
-    requiredProps: 'exportSessionId';
+    requiredProps: 'entityId';
     apiName: 'TsuzuriExportSession';
-    description: 'A record of a document export or download event, capturing the final output state after all edits have been applied.';
+    description: "A session tracking the export or download of a modified PDF back to the user's device.";
     displayName: 'Tsuzuri Export Session';
     icon: {
       type: 'blueprint';
@@ -146,18 +160,24 @@ export interface TsuzuriExportSession extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceDocument: $ObjectMetadata.Link<TsuzuriDocument, false>;
+      parentDocument: $ObjectMetadata.Link<TsuzuriDocument, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'exportSessionId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,15 +187,15 @@ export interface TsuzuriExportSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DocumentId'
-       */
-      documentId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,27 +205,21 @@ export interface TsuzuriExportSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExportedAt'
-       */
-      exportedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ExportSessionId'
-       */
-      exportSessionId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsOnDeviceOnly'
+       *   display name: 'IsCompleted'
        */
-      isOnDeviceOnly: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isCompleted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -221,6 +235,18 @@ export interface TsuzuriExportSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StartedAt'
+       */
+      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
@@ -233,7 +259,7 @@ export interface TsuzuriExportSession extends $ObjectTypeDefinition {
     };
     rid: 'ri.TsuzuriExportSession';
     status: 'ACTIVE';
-    titleProperty: 'exportSessionId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +269,7 @@ export const TsuzuriExportSession = {
   type: 'object',
   apiName: 'TsuzuriExportSession',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'exportSessionId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.TsuzuriExportSession',

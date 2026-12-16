@@ -5,6 +5,8 @@ import type { TsuzuriPage } from './TsuzuriPage.js';
 import type { TsuzuriEditOperation } from './TsuzuriEditOperation.js';
 import type { TsuzuriExportSession } from './TsuzuriExportSession.js';
 import type { TsuzuriLibraryAsset } from './TsuzuriLibraryAsset.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,34 +22,38 @@ import type {
 
 export namespace TsuzuriDocument {
   export type PropertyKeys =
-    | 'assetId'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'documentId'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'fileName'
     | 'fileSizeBytes'
     | 'governanceStatus'
-    | 'isScanned'
+    | 'isEncrypted'
     | 'loadedAt'
+    | 'ontologyVerificationState'
     | 'pageCount'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly editOperations: TsuzuriEditOperation.ObjectSet;
     readonly exportSessions: TsuzuriExportSession.ObjectSet;
+    readonly libraryAssets: TsuzuriLibraryAsset.ObjectSet;
     readonly pages: TsuzuriPage.ObjectSet;
-    readonly supportingAsset: $SingleLinkAccessor<TsuzuriLibraryAsset>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssetId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assetId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,15 +63,15 @@ export namespace TsuzuriDocument {
     /**
      *   property status: active
      *
-     *   display name: 'DocumentId'
-     */
-    readonly documentId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -93,9 +99,9 @@ export namespace TsuzuriDocument {
     /**
      *   property status: active
      *
-     *   display name: 'IsScanned'
+     *   display name: 'IsEncrypted'
      */
-    readonly isScanned: $PropType['boolean'] | undefined;
+    readonly isEncrypted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -105,9 +111,21 @@ export namespace TsuzuriDocument {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'PageCount'
      */
     readonly pageCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,16 +159,16 @@ export interface TsuzuriDocument extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'TsuzuriDocument';
-  primaryKeyApiName: 'documentId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: TsuzuriDocument.ObjectSet;
     props: TsuzuriDocument.Props;
     linksType: TsuzuriDocument.Links;
     strictProps: TsuzuriDocument.StrictProps;
-    requiredProps: 'documentId';
+    requiredProps: 'entityId';
     apiName: 'TsuzuriDocument';
-    description: 'A PDF document loaded into the editor session, processed entirely within the browser without server transmission.';
+    description: 'A PDF document loaded into the Tsuzuri editor for in-browser manipulation.';
     displayName: 'Tsuzuri Document';
     icon: {
       type: 'blueprint';
@@ -159,27 +177,29 @@ export interface TsuzuriDocument extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       editOperations: $ObjectMetadata.Link<TsuzuriEditOperation, true>;
       exportSessions: $ObjectMetadata.Link<TsuzuriExportSession, true>;
+      libraryAssets: $ObjectMetadata.Link<TsuzuriLibraryAsset, true>;
       pages: $ObjectMetadata.Link<TsuzuriPage, true>;
-      supportingAsset: $ObjectMetadata.Link<TsuzuriLibraryAsset, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'documentId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssetId'
+       *   display name: 'CanonicalTargetId'
        */
-      assetId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,15 +209,15 @@ export interface TsuzuriDocument extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DocumentId'
-       */
-      documentId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -225,9 +245,9 @@ export interface TsuzuriDocument extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsScanned'
+       *   display name: 'IsEncrypted'
        */
-      isScanned: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isEncrypted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,9 +257,21 @@ export interface TsuzuriDocument extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'PageCount'
        */
       pageCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -255,7 +287,7 @@ export interface TsuzuriDocument extends $ObjectTypeDefinition {
     };
     rid: 'ri.TsuzuriDocument';
     status: 'ACTIVE';
-    titleProperty: 'documentId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -265,7 +297,7 @@ export const TsuzuriDocument = {
   type: 'object',
   apiName: 'TsuzuriDocument',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'documentId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.TsuzuriDocument',

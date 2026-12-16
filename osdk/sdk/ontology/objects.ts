@@ -1,3 +1,5 @@
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { SekaiShushuDomain } from './objects/SekaiShushuDomain.js';
 export { TsuzuriDocument } from './objects/TsuzuriDocument.js';
 export { TsuzuriEditOperation } from './objects/TsuzuriEditOperation.js';
 export { TsuzuriExportSession } from './objects/TsuzuriExportSession.js';

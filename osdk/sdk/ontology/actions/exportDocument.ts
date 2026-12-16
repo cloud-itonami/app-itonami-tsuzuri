@@ -11,17 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace exportDocument {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    documentId: {
-      displayName: 'DocumentId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -29,20 +29,14 @@ export namespace exportDocument {
       nullable: false;
       type: 'boolean';
     };
-    executionMode: {
-      displayName: 'ExecutionMode';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    exportedAt: {
-      displayName: 'ExportedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    exportSessionId: {
-      displayName: 'ExportSessionId';
+    executionMode: {
+      displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -53,11 +47,17 @@ export namespace exportDocument {
       nullable: false;
       type: 'string';
     };
-    isOnDeviceOnly: {
-      displayName: 'IsOnDeviceOnly';
+    isCompleted: {
+      displayName: 'IsCompleted';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
     outputFileName: {
       displayName: 'OutputFileName';
@@ -70,6 +70,18 @@ export namespace exportDocument {
       multiplicity: false;
       nullable: false;
       type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    startedAt: {
+      displayName: 'StartedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,28 +98,32 @@ export namespace exportDocument {
   };
 
   /**
-   * Finalize all pending edits and produce a downloadable PDF export entirely on-device.
+   * Initiate a new export session to produce a downloadable PDF from the edited document.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly documentId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
-
-    readonly exportedAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly exportSessionId: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isOnDeviceOnly?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isCompleted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly outputFileName: ActionParam.PrimitiveType<'string'>;
 
     readonly outputSizeBytes: ActionParam.PrimitiveType<'integer'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly startedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace exportDocument {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Finalize all pending edits and produce a downloadable PDF export entirely on-device.
+     * Initiate a new export session to produce a downloadable PDF from the edited document.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: exportDocument.Params,
@@ -132,29 +148,31 @@ export namespace exportDocument {
 }
 
 /**
- * Finalize all pending edits and produce a downloadable PDF export entirely on-device.
+ * Initiate a new export session to produce a downloadable PDF from the edited document.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} [documentId]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} exportedAt
- * @param {ActionParam.PrimitiveType<"string">} exportSessionId
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isOnDeviceOnly]
+ * @param {ActionParam.PrimitiveType<"boolean">} isCompleted
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} outputFileName
  * @param {ActionParam.PrimitiveType<"integer">} outputSizeBytes
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [startedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface exportDocument extends ActionDefinition<exportDocument.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'exportDocument';
-    description: 'Finalize all pending edits and produce a downloadable PDF export entirely on-device.';
+    description: 'Initiate a new export session to produce a downloadable PDF from the edited document.';
     displayName: 'Export Document';
     modifiedEntities: {
       TsuzuriExportSession: {

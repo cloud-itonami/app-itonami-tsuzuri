@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-tsuzuri under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,22 +128,24 @@ export const objTsuzuriDocument = defineObject({
   apiName: "TsuzuriDocument",
   displayName: "Tsuzuri Document",
   pluralDisplayName: "Tsuzuri Documents",
-  description: "A PDF document loaded into the editor session, processed entirely within the browser without server transmission.",
-  primaryKeyPropertyApiName: "documentId",
-  titlePropertyApiName: "documentId",
+  description: "A PDF document loaded into the Tsuzuri editor for in-browser manipulation.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    documentId: str(),
+    entityId: str(),
     fileName: str(),
     fileSizeBytes: int(),
     pageCount: int(),
-    isScanned: bool(),
+    isEncrypted: bool(),
     loadedAt: ts(),
-    assetId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -109,21 +155,23 @@ export const objTsuzuriPage = defineObject({
   apiName: "TsuzuriPage",
   displayName: "Tsuzuri Page",
   pluralDisplayName: "Tsuzuri Pages",
-  description: "An individual page within a TsuzuriDocument, supporting rotation, deletion, reordering, and text overlay operations.",
-  primaryKeyPropertyApiName: "pageId",
-  titlePropertyApiName: "pageId",
+  description: "An individual page within a Tsuzuri document, supporting rotation, deletion, and reordering.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    pageId: str(),
+    entityId: str(),
     pageNumber: int(),
     rotationDegrees: int(),
     isDeleted: bool(),
     hasOcrText: bool(),
-    documentId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -133,21 +181,23 @@ export const objTsuzuriEditOperation = defineObject({
   apiName: "TsuzuriEditOperation",
   displayName: "Tsuzuri Edit Operation",
   pluralDisplayName: "Tsuzuri Edit Operations",
-  description: "A discrete structural edit action applied to a document, such as page rotation, deletion, merging, or text annotation.",
-  primaryKeyPropertyApiName: "operationId",
-  titlePropertyApiName: "operationId",
+  description: "A recorded structural edit operation (rotate, delete, merge, reorder) applied to a document.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    operationId: str(),
+    entityId: str(),
     operationType: str(),
-    targetPageIds: str(),
+    targetPageNumber: int(),
     appliedAt: ts(),
     isReversible: bool(),
-    documentId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -157,45 +207,23 @@ export const objTsuzuriOcrResult = defineObject({
   apiName: "TsuzuriOcrResult",
   displayName: "Tsuzuri OCR Result",
   pluralDisplayName: "Tsuzuri OCR Results",
-  description: "Text extraction result produced by tesseract.js WASM engine for a scanned PDF page.",
-  primaryKeyPropertyApiName: "ocrResultId",
-  titlePropertyApiName: "ocrResultId",
+  description: "OCR extraction output from a scanned PDF page using tesseract.js WASM engine.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    ocrResultId: str(),
+    entityId: str(),
     extractedText: str(),
     confidenceScore: dbl(),
-    language: str(),
+    languageCode: str(),
     processedAt: ts(),
-    pageId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objTsuzuriLibraryAsset = defineObject({
-  apiName: "TsuzuriLibraryAsset",
-  displayName: "Tsuzuri Library Asset",
-  pluralDisplayName: "Tsuzuri Library Assets",
-  description: "A runtime dependency (pdf-lib, pdfjs-dist, tesseract.js) loaded into the editor environment, tracked for license and WASM compliance.",
-  primaryKeyPropertyApiName: "assetId",
-  titlePropertyApiName: "assetId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    assetId: str(),
-    libraryName: str(),
-    libraryVersion: str(),
-    licenseType: str(),
-    usesWasm: bool(),
-    isVendored: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -205,21 +233,49 @@ export const objTsuzuriExportSession = defineObject({
   apiName: "TsuzuriExportSession",
   displayName: "Tsuzuri Export Session",
   pluralDisplayName: "Tsuzuri Export Sessions",
-  description: "A record of a document export or download event, capturing the final output state after all edits have been applied.",
-  primaryKeyPropertyApiName: "exportSessionId",
-  titlePropertyApiName: "exportSessionId",
+  description: "A session tracking the export or download of a modified PDF back to the user's device.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    exportSessionId: str(),
+    entityId: str(),
     outputFileName: str(),
     outputSizeBytes: int(),
-    exportedAt: ts(),
-    isOnDeviceOnly: bool(),
-    documentId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isCompleted: bool(),
+    startedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objTsuzuriLibraryAsset = defineObject({
+  apiName: "TsuzuriLibraryAsset",
+  displayName: "Tsuzuri Library Asset",
+  pluralDisplayName: "Tsuzuri Library Assets",
+  description: "A reusable asset (font, template, or vendor library) managed within the Tsuzuri editor environment.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    assetName: str(),
+    assetCategory: str(),
+    licenseIdentifier: str(),
+    isVendored: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -245,7 +301,30 @@ export const linkDocumentContainsPage = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "documentId",
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkDocumentHasEditOperation = defineLink({
+  apiName: "documentHasEditOperation",
+  one: {
+    object: objTsuzuriDocument,
+    metadata: {
+      apiName: "editOperations",
+      displayName: "editOperations",
+      pluralDisplayName: "editOperations",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objTsuzuriEditOperation,
+    metadata: {
+      apiName: "parentDocument",
+      displayName: "parentDocument",
+      pluralDisplayName: "parentDocument",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
 });
 
 export const linkPageHasOcrResult = defineLink({
@@ -262,36 +341,13 @@ export const linkPageHasOcrResult = defineLink({
   toMany: {
     object: objTsuzuriOcrResult,
     metadata: {
-      apiName: "sourcePage",
-      displayName: "sourcePage",
-      pluralDisplayName: "sourcePage",
+      apiName: "parentPage",
+      displayName: "parentPage",
+      pluralDisplayName: "parentPage",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "pageId",
-});
-
-export const linkDocumentHasEditOperations = defineLink({
-  apiName: "documentHasEditOperations",
-  one: {
-    object: objTsuzuriDocument,
-    metadata: {
-      apiName: "editOperations",
-      displayName: "editOperations",
-      pluralDisplayName: "editOperations",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objTsuzuriEditOperation,
-    metadata: {
-      apiName: "targetDocument",
-      displayName: "targetDocument",
-      pluralDisplayName: "targetDocument",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "documentId",
+  manyForeignKeyProperty: "entityId",
 });
 
 export const linkDocumentHasExportSession = defineLink({
@@ -308,36 +364,82 @@ export const linkDocumentHasExportSession = defineLink({
   toMany: {
     object: objTsuzuriExportSession,
     metadata: {
-      apiName: "sourceDocument",
-      displayName: "sourceDocument",
-      pluralDisplayName: "sourceDocument",
+      apiName: "parentDocument",
+      displayName: "parentDocument",
+      pluralDisplayName: "parentDocument",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "documentId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkLibraryAssetSupportsDocument = defineLink({
-  apiName: "libraryAssetSupportsDocument",
+export const linkDocumentUsesLibraryAsset = defineLink({
+  apiName: "documentUsesLibraryAsset",
   one: {
+    object: objTsuzuriDocument,
+    metadata: {
+      apiName: "libraryAssets",
+      displayName: "libraryAssets",
+      pluralDisplayName: "libraryAssets",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
     object: objTsuzuriLibraryAsset,
     metadata: {
-      apiName: "supportedDocuments",
-      displayName: "supportedDocuments",
-      pluralDisplayName: "supportedDocuments",
+      apiName: "parentDocument",
+      displayName: "parentDocument",
+      pluralDisplayName: "parentDocument",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "tsuzuriPdfEditorToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "tsuzuriPdfEditorGovernedRecords",
+      displayName: "tsuzuriPdfEditorGovernedRecords",
+      pluralDisplayName: "tsuzuriPdfEditorGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objTsuzuriDocument,
     metadata: {
-      apiName: "supportingAsset",
-      displayName: "supportingAsset",
-      pluralDisplayName: "supportingAsset",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "assetId",
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "tsuzuriPdfEditorToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "tsuzuriPdfEditorDomainItems",
+      displayName: "tsuzuriPdfEditorDomainItems",
+      pluralDisplayName: "tsuzuriPdfEditorDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objTsuzuriDocument,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionRotatePage = defineCreateObjectAction({
@@ -347,7 +449,7 @@ export const actionRotatePage = defineCreateObjectAction({
   description: "Apply a 90-degree rotation to a specific page within the document.",
   status: "active",
   parameterConfiguration: {
-    pageId: reqStr(),
+    entityId: reqStr(),
     pageNumber: reqInt(),
     rotationDegrees: reqInt(),
     isDeleted: reqBool(),
@@ -366,48 +468,10 @@ export const actionDeletePage = defineCreateObjectAction({
   description: "Mark a page for deletion from the document structure.",
   status: "active",
   parameterConfiguration: {
-    pageId: reqStr(),
+    entityId: reqStr(),
     pageNumber: reqInt(),
     rotationDegrees: reqInt(),
     isDeleted: reqBool(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionMergeDocument = defineCreateObjectAction({
-  objectType: objTsuzuriDocument,
-  apiName: "merge-document",
-  displayName: "Merge Document",
-  description: "Append pages from a secondary PDF document to the end of the current document.",
-  status: "active",
-  parameterConfiguration: {
-    documentId: reqStr(),
-    fileName: reqStr(),
-    fileSizeBytes: reqInt(),
-    pageCount: reqInt(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionExtractPages = defineCreateObjectAction({
-  objectType: objTsuzuriDocument,
-  apiName: "extract-pages",
-  displayName: "Extract Pages",
-  description: "Extract a specified page range (e.g., 1-3,5) into a separate downloadable PDF.",
-  status: "active",
-  parameterConfiguration: {
-    documentId: reqStr(),
-    fileName: reqStr(),
-    fileSizeBytes: reqInt(),
-    pageCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -420,13 +484,13 @@ export const actionRunOcr = defineCreateObjectAction({
   objectType: objTsuzuriOcrResult,
   apiName: "run-ocr",
   displayName: "Run OCR",
-  description: "Initiate tesseract.js WASM-based OCR processing on selected pages to extract text.",
+  description: "Trigger tesseract.js WASM OCR extraction on a page to produce text output.",
   status: "active",
   parameterConfiguration: {
-    ocrResultId: reqStr(),
+    entityId: reqStr(),
     extractedText: reqStr(),
     confidenceScore: reqDbl(),
-    language: reqStr(),
+    languageCode: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -439,13 +503,32 @@ export const actionExportDocument = defineCreateObjectAction({
   objectType: objTsuzuriExportSession,
   apiName: "export-document",
   displayName: "Export Document",
-  description: "Finalize all pending edits and produce a downloadable PDF export entirely on-device.",
+  description: "Initiate a new export session to produce a downloadable PDF from the edited document.",
   status: "active",
   parameterConfiguration: {
-    exportSessionId: reqStr(),
+    entityId: reqStr(),
     outputFileName: reqStr(),
     outputSizeBytes: reqInt(),
-    exportedAt: reqTs(),
+    isCompleted: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionMergeDocument = defineCreateObjectAction({
+  objectType: objTsuzuriEditOperation,
+  apiName: "merge-document",
+  displayName: "Merge Document",
+  description: "Record a merge operation that appends pages from a secondary PDF to the current document.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    operationType: reqStr(),
+    targetPageNumber: reqInt(),
+    appliedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

@@ -1,10 +1,10 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-tsuzuri-v1",
   "ontologyApiName": "cloudItonamiAppItonamiTsuzuri",
-  "ontologySha256": "2e30806ef977c5f0d0292372e59b04589bf4f0361c32fe0bcff728c86a0dbafe",
-  "ontologyMetadataSha256": "251a8dc525cb4aead64943e73f04cc5ade770e49b3e619f4c57fc00ce387069f",
-  "sdkTreeSha256": "82e6421fd7353749ed7a9b9547fc7b8621b943d37a29dde0da5171e5f6a061c6",
-  "fileCount": 20,
+  "ontologySha256": "96941ed7a3840874898dea7cf78af279b685d6dcbb8820fe018d35119fc519c6",
+  "ontologyMetadataSha256": "2364d4f1afdfc6bff83f2de5663ea25a28edf0e5e885ce07c80a918393f1c4ed",
+  "sdkTreeSha256": "eb32587bb4de465400180f3991e491c274466a49fb064ff442a8a283a740b2b9",
+  "fileCount": 21,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
@@ -12,35 +12,31 @@
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "11a54867200dc31035edbd29e3149b7ae430ed7f8d06ae62c8904b7a382f59cf"
+      "sha256": "21dce57a54630e3061ef5e910d40cf92861924d498cb1ef29288c592ed11131f"
     },
     {
       "path": "sdk/ontology/actions.ts",
-      "sha256": "2a748bc35893259da06215577bea57ff76da59e9d82f3397ef489e85103930a7"
+      "sha256": "5276a279610c3be7da2ef181a4bc7c56ce0e4f70b0d1fd20a70ec7971af3fa8a"
     },
     {
       "path": "sdk/ontology/actions/deletePage.ts",
-      "sha256": "52c7b3a249cb4714d48db5502d0218c16b9425d2eed420bbf518c168cac428cb"
+      "sha256": "37e5a4e4d5ac156dd264eeed336dd71016bdeabeea80be756953a7b138b494c8"
     },
     {
       "path": "sdk/ontology/actions/exportDocument.ts",
-      "sha256": "6f3d65b655bd9520d9b97b1ce96d76d8c644649248fc1ef8f2ef3bfb90d8637a"
-    },
-    {
-      "path": "sdk/ontology/actions/extractPages.ts",
-      "sha256": "c2a66521a14d2743ed5264d9ce735ca1eaf333befa88c113068856494c860cd8"
+      "sha256": "52391455da558178c52ac266601f502cfe193b4b1e947cbf6b7794e86adbbd22"
     },
     {
       "path": "sdk/ontology/actions/mergeDocument.ts",
-      "sha256": "2d5da5bc690d8d3f195b742e52bd581c69dc92684764542aea0035a2b25e9d99"
+      "sha256": "fc46d12d5cdd01dd5a61aee9e573c15c0be6a100e1cb3bb94a42842c4af48bfe"
     },
     {
       "path": "sdk/ontology/actions/rotatePage.ts",
-      "sha256": "c775a2cb9242fc968e37b68cd3037b7eb834ae7cb0d1842b587fb281fbb04c7a"
+      "sha256": "9e8d3fb803db7522d1158c7d0379b26b70d2b518dddc3b21abc3377d0be888ac"
     },
     {
       "path": "sdk/ontology/actions/runOcr.ts",
-      "sha256": "bff2de4e5ed2cc30d2364bd80a306aa010d47629ccdfdbe0df430604b04f2f98"
+      "sha256": "73dcd95f2e0669a716b8f57eefcc57b2ddfb097fc2185a7a556df9b8e53a3006"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -52,35 +48,43 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "9e17971461d14b79c1a9179b10d4e4f93f76b42e78f982f1709e5c35cf055e45"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "8264e8605b1d3ea05c911e44506aaca44c634c79010d06bdb4f84cdaef08d94c"
+      "sha256": "9cb225a0873081a40aac6c86f9678bb69eed71497712b35bd883edd2df83c794"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "99e585760ae6a0db4e5d93597ac2740440b254b533adc6e8e13e24568aa88ec0"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "0990dd3bf64c9998cc2fd271d81076dc3496c21d97245f9d6f4835598450490e"
     },
     {
       "path": "sdk/ontology/objects/TsuzuriDocument.ts",
-      "sha256": "7f160a081ad980887c3919c4372023a8dc580e4b013033ecd7f003f4e10a1194"
+      "sha256": "94f9aa2f8c2814b4df05df73f16b4015d6c8d81b5d08c95f93131793454e30aa"
     },
     {
       "path": "sdk/ontology/objects/TsuzuriEditOperation.ts",
-      "sha256": "38397246051d0d04b001bc9de2516715dcb5162f8b19b51a1be73237d80fb8f0"
+      "sha256": "7b8beac71c4548ccaa6b8655306957c2c393eb6184ccbb525728fcf285b42d5f"
     },
     {
       "path": "sdk/ontology/objects/TsuzuriExportSession.ts",
-      "sha256": "f1cd35ceeade36d27e16689fd03f46f8067e5b7457c329315e1c8ea68e65a688"
+      "sha256": "3664c9753a44922a3deb7f03ff8ed0b52fa3327277fbb6a308417a8af260e922"
     },
     {
       "path": "sdk/ontology/objects/TsuzuriLibraryAsset.ts",
-      "sha256": "b552fa2b2ff78354bef8aac7a072bc2861c392f1d791730bc69a492249016117"
+      "sha256": "035d6ce54647c8cf55411d8a3f18488c7e822e4d3aaea747c91625171a93ddb4"
     },
     {
       "path": "sdk/ontology/objects/TsuzuriOcrResult.ts",
-      "sha256": "7f1a696186f5ab5dbfbf7ca4574b91a43d43e8cb3ee9b30015b6d134099c3d04"
+      "sha256": "5c060f3b3771a58ea23c429181058abce95e9658ba7cfcd40bc8e78010413377"
     },
     {
       "path": "sdk/ontology/objects/TsuzuriPage.ts",
-      "sha256": "486ec63337779a308644702cb203ad061a7ee7ce5d566b60d9447bf692f22971"
+      "sha256": "74e37c8c0f16eb321a8c6f5cbbedee6e0b6d8365d90238decd1daf4dbe0117a6"
     },
     {
       "path": "sdk/ontology/queries.ts",

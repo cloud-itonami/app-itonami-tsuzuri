@@ -18,15 +18,17 @@ import type {
 
 export namespace TsuzuriPage {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'documentId'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'hasOcrText'
     | 'isDeleted'
-    | 'pageId'
+    | 'ontologyVerificationState'
     | 'pageNumber'
+    | 'repositoryAnchorId'
     | 'rotationDegrees'
     | 'updatedAt'
     | 'validationDigest';
@@ -40,21 +42,27 @@ export namespace TsuzuriPage {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DocumentId'
-     */
-    readonly documentId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -82,15 +90,21 @@ export namespace TsuzuriPage {
     /**
      *   property status: active
      *
-     *   display name: 'PageId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly pageId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'PageNumber'
      */
     readonly pageNumber: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,16 +144,16 @@ export interface TsuzuriPage extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'TsuzuriPage';
-  primaryKeyApiName: 'pageId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: TsuzuriPage.ObjectSet;
     props: TsuzuriPage.Props;
     linksType: TsuzuriPage.Links;
     strictProps: TsuzuriPage.StrictProps;
-    requiredProps: 'pageId';
+    requiredProps: 'entityId';
     apiName: 'TsuzuriPage';
-    description: 'An individual page within a TsuzuriDocument, supporting rotation, deletion, reordering, and text overlay operations.';
+    description: 'An individual page within a Tsuzuri document, supporting rotation, deletion, and reordering.';
     displayName: 'Tsuzuri Page';
     icon: {
       type: 'blueprint';
@@ -148,19 +162,25 @@ export interface TsuzuriPage extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       ocrResults: $ObjectMetadata.Link<TsuzuriOcrResult, true>;
       parentDocument: $ObjectMetadata.Link<TsuzuriDocument, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'pageId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,15 +190,15 @@ export interface TsuzuriPage extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DocumentId'
-       */
-      documentId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,15 +226,21 @@ export interface TsuzuriPage extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PageId'
+       *   display name: 'OntologyVerificationState'
        */
-      pageId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'PageNumber'
        */
       pageNumber: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -236,7 +262,7 @@ export interface TsuzuriPage extends $ObjectTypeDefinition {
     };
     rid: 'ri.TsuzuriPage';
     status: 'ACTIVE';
-    titleProperty: 'pageId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -246,7 +272,7 @@ export const TsuzuriPage = {
   type: 'object',
   apiName: 'TsuzuriPage',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'pageId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.TsuzuriPage',

@@ -18,20 +18,22 @@ import type {
 export namespace TsuzuriEditOperation {
   export type PropertyKeys =
     | 'appliedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'documentId'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isReversible'
-    | 'operationId'
+    | 'ontologyVerificationState'
     | 'operationType'
-    | 'targetPageIds'
+    | 'repositoryAnchorId'
+    | 'targetPageNumber'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly targetDocument: $SingleLinkAccessor<TsuzuriDocument>;
+    readonly parentDocument: $SingleLinkAccessor<TsuzuriDocument>;
   }
 
   export interface Props {
@@ -44,21 +46,27 @@ export namespace TsuzuriEditOperation {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DocumentId'
-     */
-    readonly documentId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -80,9 +88,9 @@ export namespace TsuzuriEditOperation {
     /**
      *   property status: active
      *
-     *   display name: 'OperationId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly operationId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +100,15 @@ export namespace TsuzuriEditOperation {
     /**
      *   property status: active
      *
-     *   display name: 'TargetPageIds'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly targetPageIds: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetPageNumber'
+     */
+    readonly targetPageNumber: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +142,16 @@ export interface TsuzuriEditOperation extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'TsuzuriEditOperation';
-  primaryKeyApiName: 'operationId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: TsuzuriEditOperation.ObjectSet;
     props: TsuzuriEditOperation.Props;
     linksType: TsuzuriEditOperation.Links;
     strictProps: TsuzuriEditOperation.StrictProps;
-    requiredProps: 'operationId';
+    requiredProps: 'entityId';
     apiName: 'TsuzuriEditOperation';
-    description: 'A discrete structural edit action applied to a document, such as page rotation, deletion, merging, or text annotation.';
+    description: 'A recorded structural edit operation (rotate, delete, merge, reorder) applied to a document.';
     displayName: 'Tsuzuri Edit Operation';
     icon: {
       type: 'blueprint';
@@ -146,16 +160,16 @@ export interface TsuzuriEditOperation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      targetDocument: $ObjectMetadata.Link<TsuzuriDocument, false>;
+      parentDocument: $ObjectMetadata.Link<TsuzuriDocument, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'operationId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
@@ -167,21 +181,27 @@ export interface TsuzuriEditOperation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DocumentId'
-       */
-      documentId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,9 +223,9 @@ export interface TsuzuriEditOperation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OperationId'
+       *   display name: 'OntologyVerificationState'
        */
-      operationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +235,15 @@ export interface TsuzuriEditOperation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TargetPageIds'
+       *   display name: 'RepositoryAnchorId'
        */
-      targetPageIds: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetPageNumber'
+       */
+      targetPageNumber: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +259,7 @@ export interface TsuzuriEditOperation extends $ObjectTypeDefinition {
     };
     rid: 'ri.TsuzuriEditOperation';
     status: 'ACTIVE';
-    titleProperty: 'operationId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +269,7 @@ export const TsuzuriEditOperation = {
   type: 'object',
   apiName: 'TsuzuriEditOperation',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'operationId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.TsuzuriEditOperation',
